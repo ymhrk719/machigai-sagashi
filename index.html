@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まちがいさがし | スマホアプリ：子ども向け間違い探し（全50シーン）</title>
+<meta name="description" content="スマホアプリ『まちがいさがし』は、上下に並んだ2まいの絵を見比べて、ちがうところをタップして見つける、iPhone・iPad向けの子ども向け間違い探しです。全50シーン、絵柄はフラット／てがき／しゃしんの3種類、難易度は3段階。見つけた絵が集まる図鑑コレクションつき。無料・登録不要。">
+<link rel="canonical" href="https://ymhrk719.github.io/machigai-sagashi/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="まちがいさがし | スマホアプリ：子ども向け間違い探し（全50シーン）">
+<meta property="og:description" content="上下に並んだ2まいの絵を見比べて、ちがうところをタップして見つける、子ども向けの間違い探し。全50シーン、絵柄は3種類、難易度は3段階。図鑑コレクションつき。無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ymhrk719.github.io/machigai-sagashi/">
+<meta property="og:image" content="https://ymhrk719.github.io/machigai-sagashi/img/icon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"まちがいさがし","operatingSystem":["iOS"],"applicationCategory":"GameApplication","url":"https://ymhrk719.github.io/machigai-sagashi/","inLanguage":["ja"],"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"Yamabuki Haruki"}}
+</script>
+<style>
+  :root{
+    --bg:#EAF7EE;
+    --card:#ffffff;
+    --ink:#2F4A38;
+    --ink-soft:#6E8A76;
+    --accent:#35B26F;
+    --accent-deep:#1F8A4C;
+    --accent-mid:#79C998;
+    --line:#B7E4C7;
+    --warn-bg:#FFF7E6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,#F2FBF4 0%,var(--bg) 55%,#DFF3E5 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px;}
+  h2{
+    font-size:1.4rem;text-align:center;margin:0 0 1.1em;color:var(--ink);
+  }
+  h2::after{
+    content:"";display:block;width:56px;height:3px;border-radius:2px;
+    background:var(--accent);margin:.5em auto 0;opacity:.9;
+  }
+  section{padding:52px 0 8px;}
+  p{margin:0 0 1em;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    text-align:center;
+    padding:64px 0 8px;
+  }
+  .hero .icon{
+    width:120px;height:120px;border-radius:26px;
+    box-shadow:0 8px 24px rgba(31,138,76,.25);
+  }
+  .hero h1{font-size:2.1rem;margin:.45em 0 .15em;letter-spacing:.04em;}
+  .hero .tag{color:var(--ink-soft);font-size:1.05rem;margin:0 0 1.4em;}
+  .stores{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 8px;}
+  .store{
+    display:inline-block;padding:10px 22px;border-radius:999px;
+    border:2px solid var(--line);background:var(--card);color:var(--ink-soft);
+    font-size:.95rem;font-weight:700;
+  }
+  .store.soon{opacity:.85;}
+
+  /* ---------- features ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;
+    box-shadow:0 4px 14px rgba(31,138,76,.07);
+  }
+  .card h3{margin:.1em 0 .5em;font-size:1.08rem;color:var(--accent-deep);}
+  .card p{margin:0;color:var(--ink-soft);font-size:.96rem;}
+
+  /* ---------- how to play ---------- */
+  .steps{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 26px;
+    box-shadow:0 4px 14px rgba(31,138,76,.07);
+  }
+  .steps p{color:var(--ink-soft);font-size:.98rem;}
+  .steps p:last-child{margin-bottom:0;}
+  .steps .no{
+    display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;
+    border-radius:50%;background:var(--bg);border:1px solid var(--line);
+    color:var(--accent-deep);font-size:.85em;margin-right:.45em;vertical-align:.08em;font-weight:700;
+  }
+
+  /* ---------- notes / footer ---------- */
+  .notes{
+    background:var(--warn-bg);border:1px dashed var(--accent-mid);border-radius:14px;
+    padding:18px 22px;color:var(--ink-soft);font-size:.95rem;
+  }
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:.9rem;
+    padding:44px 0 40px;margin-top:48px;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--accent-deep);}
+  footer .siblings{margin:0 0 1em;}
+  footer .siblings a{margin:0 .6em;white-space:nowrap;}
+  @media (max-width:720px){
+    .hero h1{font-size:1.8rem;}
+    section{padding:42px 0 8px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="img/icon.png" alt="まちがいさがし アプリアイコン" width="256" height="256">
+    <h1>まちがいさがし</h1>
+    <p class="tag">2まいの絵を見比べて、ちがいを見つける間違い探し。<br>全50シーン、絵柄は3種類、難易度は3段階。</p>
+    <div class="stores">
+      <!-- App Store レコード作成後に、ここを公式バッジ＋ストアURLへ差し替える（現時点ではストアURL・アプリIDは存在しないため仮置き） -->
+      <span class="store soon">App Store： 近日公開</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>どんなアプリ？</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>全50シーン</h3>
+        <p>まち・うみ・もりなどの身近な風景から、写真風の動物や惑星まで、全50シーンを用意しました。見つける「ちがい」は、色のちがいだけでなく、ものが増えたり消えたりする「ある／なし」のちがいも入っています。</p>
+      </div>
+      <div class="card">
+        <h3>3つの絵柄</h3>
+        <p>絵柄は「フラット」「てがき」「しゃしん」の3種類。すっきりしたイラスト、水彩の手描き風イラスト、実写風の写真と、気分に合わせて違う絵で遊べます。</p>
+      </div>
+      <div class="card">
+        <h3>難易度は3段階</h3>
+        <p>「かんたん」「ふつう」「むずかしい」の3段階。タイトル画面で難易度ボタンを押すと、まだクリアしていないシーンから選ばれて、すぐ遊び始まります。</p>
+      </div>
+      <div class="card">
+        <h3>図鑑コレクション</h3>
+        <p>クリアしたシーンは「ずかん」にカラーで集まります。まだのシーンはグレー表示で、集めていく楽しさがあります。図鑑の詳細からは、そのシーンをもう一度遊ぶこともできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>あそびかた</h2>
+    <div class="steps">
+      <p><span class="no">1</span>タイトル画面で、難易度（かんたん／ふつう／むずかしい）を押します。</p>
+      <p><span class="no">2</span>上下に並んだ2まいの絵を見比べて、ちがうところをタップします。当たると両方の絵に赤丸がつきます。</p>
+      <p><span class="no">3</span>全部見つけると「できた！」のお祝いが出ます。間違えてもブザーや減点はありません。分からないときはヒントボタンが、まだ見つけていないちがいを1つだけ点線の輪で教えてくれます。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>保護者の方へ</h2>
+    <div class="notes">
+      <p>・対象は未就学〜小学校低学年のお子さまです。アカウント登録は不要で、アプリ内に課金要素はありません。全コンテンツが最初から使えます。</p>
+      <p>・広告は子ども向け設定のバナー広告のみを表示します。</p>
+      <p>・文字入力や難しい操作はなく、子ども向けの表示は、すべて ひらがな・カタカナです。</p>
+      <p style="margin:0">・絵には、生成AIで描いたイラストと、実写風の生成画像が含まれます（本物の写真ではありません）。実物と細部が異なる場合があります。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="siblings">
+      <a href="https://ymhrk719.github.io/">Yamabuki Haruki のアプリ</a>
+      <a href="https://ymhrk719.github.io/hanafuda-koikoi/">花札 こいこい</a>
+      <a href="https://ymhrk719.github.io/kinoko-naani/">きのこ なあに？</a>
+      <a href="https://ymhrk719.github.io/kurage-naani/">くらげ なあに？</a>
+      <a href="https://ymhrk719.github.io/wakusei-naani/">わくせい なあに？</a>
+    </p>
+    <p><a href="privacy.html">プライバシーポリシー</a>　<a href="terms.html">利用規約</a></p>
+    <p>© 2026 Yamabuki Haruki</p>
+  </div>
+</footer>
+
+</body>
+</html>
